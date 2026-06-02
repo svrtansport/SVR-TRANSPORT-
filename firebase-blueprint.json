@@ -1,0 +1,123 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Registered transporter, loader, or truck owner.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "companyName": { "type": "string" },
+        "ownerName": { "type": "string" },
+        "gstNumber": { "type": "string" },
+        "location": { "type": "string" },
+        "phoneNumber": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "companyName", "ownerName", "location", "phoneNumber"]
+    },
+    "Load": {
+      "title": "Load",
+      "description": "Load shipment posted by loader.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "fromLocation": { "type": "string" },
+        "toLocation": { "type": "string" },
+        "materialType": { "type": "string" },
+        "weight": { "type": "number" },
+        "truckType": { "type": "string" },
+        "expectedRent": { "type": "number" },
+        "loadDate": { "type": "string" },
+        "notes": { "type": "string" },
+        "postedBy": { "type": "string" },
+        "posterName": { "type": "string" },
+        "posterPhone": { "type": "string" },
+        "status": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "fromLocation", "toLocation", "materialType", "weight", "truckType", "expectedRent", "loadDate", "postedBy"]
+    },
+    "Vehicle": {
+      "title": "Vehicle",
+      "description": "Available truck posted by transporter/owner.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "vehicleNumber": { "type": "string" },
+        "truckType": { "type": "string" },
+        "capacity": { "type": "number" },
+        "currentLocation": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "ownerName": { "type": "string" },
+        "ownerPhone": { "type": "string" },
+        "status": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "vehicleNumber", "truckType", "capacity", "currentLocation", "ownerId"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Booking transaction between loader and driver/transporter.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "loadId": { "type": "string" },
+        "vehicleId": { "type": "string" },
+        "driverId": { "type": "string" },
+        "customerId": { "type": "string" },
+        "driverName": { "type": "string" },
+        "driverPhone": { "type": "string" },
+        "vehicleNumber": { "type": "string" },
+        "fromLocation": { "type": "string" },
+        "toLocation": { "type": "string" },
+        "materialType": { "type": "string" },
+        "weight": { "type": "number" },
+        "rentAmount": { "type": "number" },
+        "status": { "type": "string" },
+        "remainingTime": { "type": "string" },
+        "expectedDeliveryTime": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "customerId", "driverName", "driverPhone", "vehicleNumber", "fromLocation", "toLocation", "rentAmount", "status"]
+    },
+    "Driver": {
+      "title": "Driver",
+      "description": "Pre-configured/system mock drivers list for fast matching.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "rating": { "type": "number" },
+        "vehicleNumber": { "type": "string" },
+        "truckType": { "type": "string" },
+        "loadCapacity": { "type": "number" },
+        "currentLocation": { "type": "string" },
+        "rentAmount": { "type": "number" },
+        "phone": { "type": "string" }
+      },
+      "required": ["id", "name", "rating", "vehicleNumber", "truckType", "loadCapacity", "currentLocation", "rentAmount", "phone"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "Transporter and loader user accounts"
+    },
+    "loads/{loadId}": {
+      "schema": "Load",
+      "description": "Shipment loads posted on the marketplace"
+    },
+    "vehicles/{vehicleId}": {
+      "schema": "Vehicle",
+      "description": "Available trucks and vehicles posted on the marketplace"
+    },
+    "bookings/{bookingId}": {
+      "schema": "Booking",
+      "description": "Load and truck bookings records"
+    },
+    "drivers/{driverId}": {
+      "schema": "Driver",
+      "description": "Available drivers in the pool"
+    }
+  }
+}

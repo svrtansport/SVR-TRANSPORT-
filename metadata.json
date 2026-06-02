@@ -1,0 +1,6 @@
+{
+  "name": "SVR TRANSPORT",
+  "description": "Professional transport and logistics booking platform inspired by Vahak, supporting marketplace load posting, truck matching, driver bookings, and real-time transit tracking.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
